@@ -4,20 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Login - Sweepstakes</title>
-    <script src="./bot-guard.js"></script>
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body data-page="/requests"><div id="app"></div></body>
-<div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
-  <label for="website-check">Leave this field blank</label>
-  <input
-    id="website-check"
-    name="website_check"
-    type="text"
-    tabindex="-1"
-    autocomplete="off"
-  />
-</div>
   <body>
     <div class="login-container">
       <div class="login-card">
@@ -50,7 +38,7 @@
         const password = document.getElementById('password').value;
         const errorMessage = document.getElementById('error-message');
         
-        if (password === '355779') {
+        if (password === '2723989') {
           // Show loading screen
           document.getElementById('loading-screen').style.display = 'flex';
           
@@ -67,7 +55,7 @@
           // Redirect after loading
           setTimeout(() => {
             sessionStorage.setItem('authenticated', 'true');
-            window.location.href = 'application.html';
+            window.location.href = 'home.html';
           }, loadingTime);
         } else {
           errorMessage.textContent = 'Invalid access code. Please try again.';

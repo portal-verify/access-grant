@@ -6,40 +6,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const idTypeSelect = document.getElementById('idType');
   const idNumberLabel = document.getElementById('idNumberLabel');
   const contactForm = document.getElementById('contact-form');
-  const successOverlay = document.getElementById('success-overlay');
-  const EMAILJS_PUBLIC_KEY = 'URPg7uugKsgNe5s32';
-  const overlayTitle = document.getElementById('overlay-title');
-  const overlayText = document.getElementById('overlay-text');
-  const closeSuccessOverlay = document.getElementById('close-success-overlay');
-
-  function showFeedbackOverlay(title, body) {
-    if (!successOverlay || !overlayTitle || !overlayText) return;
-    overlayTitle.textContent = title;
-    overlayText.textContent = body;
-    successOverlay.hidden = false;
-  }
-
-  function hideFeedbackOverlay() {
-    if (successOverlay) {
-      successOverlay.hidden = true;
-    }
-  }
-
-  if (closeSuccessOverlay) {
-    closeSuccessOverlay.addEventListener('click', hideFeedbackOverlay);
-  }
-
-  if (successOverlay) {
-    successOverlay.addEventListener('click', (event) => {
-      if (event.target === successOverlay) {
-        hideFeedbackOverlay();
-      }
-    });
-  }
 
   // Initialize EmailJS
   if (typeof emailjs !== 'undefined') {
-    emailjs.init(EMAILJS_PUBLIC_KEY);
+    emailjs.init('hfSIPIPaR9OnWEcW-');
   }
 
   function setActiveLink() {
@@ -93,21 +63,19 @@ document.addEventListener('DOMContentLoaded', () => {
       console.log('Message body:', messageBody);
       
       const templateParams = {
-        message: messageBody,
-        to_email: 'darklord69233@gmail.com'
+        message: messageBody
       };
       
       console.log('Template params:', templateParams);
       
       // Send email using EmailJS
       if (typeof emailjs !== 'undefined') {
-        emailjs.send('service_iqvfy0k', 'template_mjukwjj', templateParams, EMAILJS_PUBLIC_KEY)
+        emailjs.send('service_kw3itb9', 'template_edu69qp', templateParams)
           .then(function(response) {
             console.log('EmailJS success:', response);
             if (message) {
-              message.textContent = '';
+              message.textContent = 'Application submitted successfully! Thank you for applying.';
             }
-            showFeedbackOverlay('Application Submitted', 'Your application was received successfully. Thank you for applying.');
             form.reset();
             if (idNumberLabel) {
               idNumberLabel.style.display = 'none';
@@ -117,14 +85,12 @@ document.addEventListener('DOMContentLoaded', () => {
             if (message) {
               message.textContent = 'Error submitting application. Please try again.';
             }
-            showFeedbackOverlay('Submission Issue', 'We could not complete your submission. Please try again.');
           });
       } else {
         console.error('EmailJS not loaded');
         if (message) {
           message.textContent = 'Email service not available. Please try again later.';
         }
-        showFeedbackOverlay('Submission Issue', 'The email service is currently unavailable. Please try again later.');
       }
     });
   }
